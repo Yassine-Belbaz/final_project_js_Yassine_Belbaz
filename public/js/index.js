@@ -160,7 +160,7 @@ while (welcome !== "4" && welcome !== "exit") {
     accountsArray.push(newAccount);
 
     alert("account created succesfully");
-    alert("your balance is : " + Account.balance + " dh");
+    alert("your balance is : " + newAccount.balance + " dh");
   } else if (welcome === "2" || welcome === "log in") {
     let email = prompt("enter your email").toLowerCase();
 
@@ -178,7 +178,7 @@ while (welcome !== "4" && welcome !== "exit") {
     }
 
     alert("welcome back " + account.name);
-    alert("your balance is : " + Account.balance + " dh");
+    alert("your balance is : " + account.balance + " dh");
 
     let service = "";
 
@@ -190,9 +190,24 @@ while (welcome !== "4" && welcome !== "exit") {
       if (service === "1" || service === "log out") {
         alert("you logged out");
       } else if (service === "2" || service === "withdraw") {
+        let amount = Number(prompt("enter the amount you want to withdraw"));
 
+        while (isNaN(amount) || amount <= 0 || amount > account.balance) {
+          if (isNaN(amount) || amount <= 0) {
+            amount = Number(prompt("invalid amount , pleas enter a valid amount"));
+          } else if (amount > account.balance) {
+            amount = Number(prompt("not enough balance try again"));
+          }
+        }
+
+        account.balance = account.balance - amount;
+
+        alert(
+          "withdraw successfull , your balance is now : " +
+            account.balance +
+            " dh",
+        );
       } else if (service === "3" || service === "deposit") {
-
       } else if (service === "4" || service === "loan") {
       } else if (service === "5" || service === "invest") {
       } else if (service === "6" || service === "history") {
