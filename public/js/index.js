@@ -1,6 +1,6 @@
 // ! class for accounts
 class Account {
-  constructor(name, age, email, password ) {
+  constructor(name, age, email, password) {
     this.name = name;
     this.age = age;
     this.email = email;
@@ -48,9 +48,9 @@ const isValidAge = (age) => {
     alert("age must contain only digits");
   } else if (age.length >= 3) {
     alert("age must contain only 2 digits");
-  }else if (age <18) {
-    alert("too young to creat a bank accout")
-  }else if (age >18) {
+  } else if (age < 18) {
+    alert("too young to creat a bank accout");
+  } else if (age > 18) {
     alert("valid age");
     return true;
   }
@@ -124,7 +124,7 @@ while (welcome !== "4" && welcome !== "exit") {
     "greetings, please choose: 1) sign in, 2) log in, 3) change password, 4) exit",
   );
 
-  if (welcome === "1" || welcome === "sign up") {
+  if (welcome === "1" || welcome === "sign in") {
     let fullName = prompt("enter your full name");
 
     while (!isValidName(fullName)) {
@@ -161,7 +161,7 @@ while (welcome !== "4" && welcome !== "exit") {
 
     alert("account created succesfully");
     alert("your balance is : " + Account.balance + " dh");
-
+    
   } else if (welcome === "2" || welcome === "log in") {
     let email = prompt("enter your email").toLowerCase();
 
@@ -180,6 +180,14 @@ while (welcome !== "4" && welcome !== "exit") {
 
     alert("welcome back " + account.name);
     alert("your balance is : " + Account.balance + " dh");
+
+    let logout = prompt("enter log out to log out");
+
+    while (logout !== "log out") {
+      logout = prompt("please type log out to log out");
+    }
+
+    alert("you logged out");
 
   } else if (welcome === "3" || welcome === "changing the password") {
 
