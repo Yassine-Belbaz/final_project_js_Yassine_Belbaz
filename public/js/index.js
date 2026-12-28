@@ -161,7 +161,6 @@ while (welcome !== "4" && welcome !== "exit") {
 
     alert("account created succesfully");
     alert("your balance is : " + Account.balance + " dh");
-    
   } else if (welcome === "2" || welcome === "log in") {
     let email = prompt("enter your email").toLowerCase();
 
@@ -181,16 +180,27 @@ while (welcome !== "4" && welcome !== "exit") {
     alert("welcome back " + account.name);
     alert("your balance is : " + Account.balance + " dh");
 
-    let logout = prompt("enter log out to log out");
+    let service = "";
 
-    while (logout !== "log out") {
-      logout = prompt("please type log out to log out");
+    while (service !== "1") {
+      service = prompt(
+        "choose a service : 1) log out , 2) withdraw, 3) deposit, 4) loan , 5) invest , 6) history",
+      );
+
+      if (service === "1" || service === "log out") {
+        alert("you logged out");
+      } else if (service === "2" || service === "withdraw") {
+
+      } else if (service === "3" || service === "deposit") {
+
+      } else if (service === "4" || service === "loan") {
+      } else if (service === "5" || service === "invest") {
+      } else if (service === "6" || service === "history") {
+      } else {
+        alert("we don't have this option");
+      }
     }
-
-    alert("you logged out");
-
   } else if (welcome === "3" || welcome === "changing the password") {
-
   } else if (welcome === "4" || welcome === "exit") {
     alert("see you next time");
   } else {
