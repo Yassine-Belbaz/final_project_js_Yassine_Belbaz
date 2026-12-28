@@ -1,10 +1,11 @@
 // ! class for accounts
 class Account {
-  constructor(name, age, email, password) {
+  constructor(name, age, email, password ) {
     this.name = name;
     this.age = age;
     this.email = email;
     this.password = password;
+    this.balance = 0;
   }
 }
 
@@ -46,8 +47,10 @@ const isValidAge = (age) => {
   } else if (/\D/.test(age)) {
     alert("age must contain only digits");
   } else if (age.length >= 3) {
-    alert("age must contain only 1 or 2 digits");
-  } else {
+    alert("age must contain only 2 digits");
+  }else if (age <18) {
+    alert("too young to creat a bank accout")
+  }else if (age >18) {
     alert("valid age");
     return true;
   }
@@ -121,7 +124,7 @@ while (welcome !== "4" && welcome !== "exit") {
     "greetings, please choose: 1) sign in, 2) log in, 3) change password, 4) exit",
   );
 
-  if (welcome === "1" || welcome === "signing up") {
+  if (welcome === "1" || welcome === "sign up") {
     let fullName = prompt("enter your full name");
 
     while (!isValidName(fullName)) {
@@ -157,7 +160,9 @@ while (welcome !== "4" && welcome !== "exit") {
     accountsArray.push(newAccount);
 
     alert("account created succesfully");
-  } else if (welcome === "2" || welcome === "logging in") {
+    alert("your balance is : " + Account.balance + " dh");
+
+  } else if (welcome === "2" || welcome === "log in") {
     let email = prompt("enter your email").toLowerCase();
 
     let account = accountsArray.find((ele) => ele.email === email);
@@ -174,7 +179,8 @@ while (welcome !== "4" && welcome !== "exit") {
     }
 
     alert("welcome back " + account.name);
-    
+    alert("your balance is : " + Account.balance + " dh");
+
   } else if (welcome === "3" || welcome === "changing the password") {
 
   } else if (welcome === "4" || welcome === "exit") {
