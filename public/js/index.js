@@ -157,7 +157,6 @@ while (welcome !== "4" && welcome !== "exit") {
     accountsArray.push(newAccount);
 
     alert("account created succesfully");
-    
   } else if (welcome === "2" || welcome === "logging in") {
     let email = prompt("enter your email").toLowerCase();
 
@@ -168,7 +167,14 @@ while (welcome !== "4" && welcome !== "exit") {
 
       account = accountsArray.find((ele) => ele.email === email);
     }
+    let password = prompt("enter your password");
 
+    while (password !== account.password) {
+      password = prompt("wrong password try again");
+    }
+
+    alert("welcome back " + account.name);
+    
   } else if (welcome === "3" || welcome === "changing the password") {
 
   } else if (welcome === "4" || welcome === "exit") {
